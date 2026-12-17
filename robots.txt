@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://koreadentalwater.com/sitemap.xml
