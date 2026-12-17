@@ -1403,6 +1403,7 @@ body.is-locked{overflow:hidden}
     </div>
 
     <form class="form-card" id="inquiryForm" novalidate>
+      <input type="text" name="_gotcha" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <div class="form-head">
         <h3>온라인 설치 문의</h3>
         <p><span class="req">*</span> 표시는 필수 항목입니다</p>
@@ -1758,7 +1759,7 @@ body.is-locked{overflow:hidden}
 
   /* form */
   var form = $('#inquiryForm'), done = $('#dlg-done');
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/dmstn3066@gmail.com';
+  var FORM_ENDPOINT = 'https://flowform.to/dmstn3066@gmail.com';
   var statusEl = $('#formStatus');
   function setStatus(msg){ if (statusEl) { statusEl.textContent = msg || ''; statusEl.hidden = !msg; } }
   function digits(s){ return (s || '').replace(/[^0-9]/g, ''); }
