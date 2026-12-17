@@ -233,7 +233,7 @@ main section[id],.region[id],.ad-block[id],.dinst[id]{scroll-margin-top:calc(var
 }
 /* compact phone: hero + 2열 cards in one screen */
 
-/* ---------- hero slider (4종 배너 · 3초 자동 전환) ---------- */
+/* ---------- hero slider (5종 배너 · 3초 자동 전환) ---------- */
 .hero{padding-bottom:clamp(6px,1.1vw,16px)}
 .hero-slider{position:relative}
 /* 스테이지 높이는 모든 슬라이드가 같다 → 배너가 바뀌어도 아래 SECTION이 위아래로 흔들리지 않는다.
@@ -304,9 +304,9 @@ main section[id],.region[id],.ad-block[id],.dinst[id]{scroll-margin-top:calc(var
   .split-copy{display:block;max-width:40rem;min-width:0}
 }
 
-/* 모바일(<900px): 네 슬라이드가 모두 같은 한 높이를 쓴다.
+/* 모바일(<900px): 다섯 슬라이드가 모두 같은 한 높이를 쓴다.
    스테이지 높이 = 가로폭 기준 2:3 세로 배너 한 장(390px 화면에서 350×525) 하나로 고정.
-   슬라이드는 그 칸에 겹쳐 두고 활성 슬라이드만 보인다 → 1·2·3·4번을 넘겨도 아래 SOLUTION 카드가 1px도 움직이지 않는다. */
+   슬라이드는 그 칸에 겹쳐 두고 활성 슬라이드만 보인다 → 1·2·3·4·5번을 넘겨도 아래 SOLUTION 카드가 1px도 움직이지 않는다. */
 @media (max-width:899px){
   .hero-stage{display:block;position:relative;width:100%;aspect-ratio:2/3;max-height:min(calc(100svh - 170px),640px);overflow:hidden}
   .hero-slide{position:absolute;inset:0;width:100%;height:100%}
@@ -324,7 +324,7 @@ main section[id],.region[id],.ad-block[id],.dinst[id]{scroll-margin-top:calc(var
   .split-media{width:auto;height:100%;max-width:100%}
 }
 
-/* 컨트롤: 인디케이터 4개 + 좌/우 버튼 */
+/* 컨트롤: 인디케이터 5개 + 좌/우 버튼 */
 .hero-bar{position:relative;display:flex;align-items:center;justify-content:center;margin-top:8px;min-height:30px}
 .hero-dots{display:flex;align-items:center;gap:2px}
 .hero-dot{width:22px;height:22px;display:grid;place-items:center;border-radius:50%}
@@ -919,6 +919,15 @@ body.is-locked{overflow:hidden}
           </div>
         </div>
 
+        <div class="hero-slide hero-slide--banner" aria-hidden="true">
+          <a class="hero-banner" href="#chair" aria-label="진료실의 가장 흔한 질문, 선생님 이 물 마셔도 되나요? — 유니트체어정수시스템 보기">
+            <picture>
+              <source media="(max-width: 899px)" srcset="hero-banner-4-mobile.jpg">
+              <img src="hero-banner-4-pc.jpg" alt="진료실의 가장 흔한 질문 선생님 이 물 마셔도 되나요? 에 네! 라고 답하는 코리아덴탈정수산업 진료수 안내 배너" width="1600" height="900" decoding="async">
+            </picture>
+          </a>
+        </div>
+
       </div>
       <div class="hero-bar">
         <button class="hero-arrow hero-arrow--prev" type="button" aria-label="이전 배너"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
@@ -927,6 +936,7 @@ body.is-locked{overflow:hidden}
           <button class="hero-dot" type="button" aria-label="2번 배너 보기"></button>
           <button class="hero-dot" type="button" aria-label="3번 배너 보기"></button>
           <button class="hero-dot" type="button" aria-label="4번 배너 보기"></button>
+          <button class="hero-dot" type="button" aria-label="5번 배너 보기"></button>
         </div>
         <button class="hero-arrow hero-arrow--next" type="button" aria-label="다음 배너"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </div>
@@ -2179,7 +2189,7 @@ body.is-locked{overflow:hidden}
 })();
 </script>
 <script>
-/* 히어로 배너 4종 · 3초 자동 전환 */
+/* 히어로 배너 5종 · 3초 자동 전환 */
 (function(){
   "use strict";
   var slider = document.getElementById('heroSlider');
