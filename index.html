@@ -584,6 +584,17 @@ main section[id],.region[id],.ad-block[id],.dinst[id]{scroll-margin-top:calc(var
 .pipe-card p{margin-top:10px;font-size:.86rem;line-height:1.78;color:var(--ink-3)}
 .pipe-foot{margin-top:clamp(22px,2.8vw,34px);display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .pipe-foot .note{margin-top:0;flex:1 1 260px}
+.pipe-risk{margin-top:clamp(14px,1.9vw,22px);background:var(--pink-l);border:1px solid #F3DFE3;border-radius:3px;padding:clamp(20px,2.6vw,30px)}
+.pipe-risk-head{display:flex;align-items:flex-start;gap:clamp(10px,1.3vw,13px)}
+.pipe-risk-head .pi{flex:0 0 auto;display:block;color:var(--pink-d);margin-top:2px}
+.pipe-risk-head .pi .i{width:clamp(21px,2.1vw,25px);height:clamp(21px,2.1vw,25px);stroke-width:1.3}
+.pipe-risk h3{min-width:0;font-size:clamp(1rem,1.35vw,1.14rem);font-weight:700;line-height:1.5;letter-spacing:-.035em;color:var(--ink)}
+.pipe-risk-body{display:grid;gap:clamp(14px,1.8vw,20px);margin-top:clamp(14px,1.9vw,20px)}
+@media (min-width:820px){ .pipe-risk-body{grid-template-columns:repeat(2,minmax(0,1fr));gap:0} }
+.pipe-risk-item{min-width:0}
+@media (max-width:819px){ .pipe-risk-item+.pipe-risk-item{border-top:1px solid #EED3D8;padding-top:clamp(13px,1.9vw,16px)} }
+.pipe-risk-item .k{display:block;font-size:.7rem;font-weight:700;letter-spacing:.14em;color:var(--pink-d)}
+.pipe-risk-item p{margin-top:7px;font-size:.86rem;line-height:1.8;color:var(--ink-2)}
 
 /* ---------- care / steps ---------- */
 .steps{display:grid;gap:14px;margin-top:clamp(30px,3.6vw,48px)}
@@ -1468,6 +1479,23 @@ body.is-locked{overflow:hidden}
       </article>
     </div>
 
+    <div class="pipe-risk">
+      <div class="pipe-risk-head">
+        <span class="pi"><svg class="i"><use href="#i-drop"/></svg></span>
+        <h3>여름 고온과 겨울 한파, 노후 배관은 그 온도차를 견디지 못합니다</h3>
+      </div>
+      <div class="pipe-risk-body">
+        <div class="pipe-risk-item">
+          <span class="k">파손 위험</span>
+          <p>여름철 고온이나 겨울철 한파처럼 계절별 온도 변화가 클 때는 배관이 수축과 팽창을 되풀이합니다. 오래된 배관은 이 열팽창과 수압을 견디지 못하고 재질이 버틸 수 있는 한계(항복점)를 넘어서면, 찢어지거나 터지는 누수 사고로 이어질 수 있습니다.</p>
+        </div>
+        <div class="pipe-risk-item">
+          <span class="k">미리 대비</span>
+          <p>진료 도중 배관이 터지면 체어 가동이 멈추고 기계실까지 물이 번져 복구와 진료 일정 차질이 한꺼번에 생깁니다. 진료 중 갑작스러운 누수나 체어 가동 중단을 막기 위해, 내압·내구성이 검증된 영국산 수입 PE 수관으로 미리 교체해 두는 것이 안전합니다.</p>
+        </div>
+      </div>
+    </div>
+
     <div class="pipe-foot">
       <p class="note">체어 배관 교체는 현장 상태에 따라 범위가 달라져, 방문 확인 후 견적을 안내드립니다. 유니트체어정수시스템·오토클레이브 정제수 자동생성장치와 함께 진행하실 때는 일정을 묶어 방문합니다.</p>
       <a class="btn btn--primary" href="#contact">체어 배관 교체 상담 신청<svg class="i"><use href="#i-arrow"/></svg></a>
@@ -1515,7 +1543,7 @@ body.is-locked{overflow:hidden}
       </div>
       <div class="region-panel is-on" id="rp1" role="tabpanel" aria-labelledby="rt1">
         <h3><span class="dot"></span>영남 권역 · 가장 빠른 현장 대응</h3>
-        <p>대구·경산·칠곡·구미·김천·경주·울산·부산 등 영남 권역은 접수 후 가장 빠른 일정으로 방문합니다. 거점이 대구 북구에 있어 이동 시간이 짧고, 정기 관리 일정도 병원 진료 시간에 맞춰 잡습니다.</p>
+        <p>대구·경산·칠곡·구미·김천·경주·울산·부산 등 영남 권역은 접수 후 가장 빠른 일정으로 방문합니다. 거점이 대구에 있어 이동 시간이 짧고, 정기 관리 일정도 병원 진료 시간에 맞춰 잡습니다.</p>
         <div class="tags"><span>가장 빠른 현장 방문</span><span>4개월 정기 방문</span><span>진료 시간 외 설치</span></div>
       </div>
       <div class="region-panel" id="rp2" role="tabpanel" aria-labelledby="rt2">
@@ -1538,7 +1566,7 @@ body.is-locked{overflow:hidden}
     <div>
       <p class="eyebrow">회사소개</p>
       <h2>전국 치과의 물 시스템을,<br>직접 설치하고 직접 관리합니다</h2>
-      <p class="lead" style="margin-top:18px">코리아덴탈정수산업(코리아정수기)은 전국 주요 권역 치과의 진료수와 오토클레이브 정제수 자동생성장치를 설계하고 설치한 뒤, 4개월마다 방문해 관리합니다. 대구 북구에 거점을 두고 영남은 물론 전라와 수원·대전·청주 등 원거리까지 방문 일정을 조율하며, 문제가 생겼을 때 가장 신속하고 대응이 빠른 현장 AS가 강점입니다. 상담부터 설치·관리까지 같은 담당자가 끝까지 맡습니다.</p>
+      <p class="lead" style="margin-top:18px">코리아덴탈정수산업(코리아정수기)은 전국 주요 권역 치과의 진료수와 오토클레이브 정제수 자동생성장치를 설계하고 설치한 뒤, 4개월마다 방문해 관리합니다. 대구에 거점을 두고 영남은 물론 전라와 수원·대전·청주 등 원거리까지 방문 일정을 조율하며, 문제가 생겼을 때 가장 신속하고 대응이 빠른 현장 AS가 강점입니다. 상담부터 설치·관리까지 같은 담당자가 끝까지 맡습니다.</p>
       <ul class="pillars">
         <li>
           <span class="p-no">01</span>
