@@ -559,7 +559,7 @@ main section[id],.region[id],.ad-block[id],.dinst[id]{scroll-margin-top:calc(var
 .form-grid{display:grid;gap:12px;margin-top:18px}
 @media (min-width:600px){ .form-grid{grid-template-columns:1fr 1fr;gap:12px} .form-grid .full{grid-column:1 / -1} }
 @media (min-width:1200px){ .form-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px} }
-.field{display:grid;gap:6px;min-width:0}
+.field{display:grid;gap:6px;min-width:0;align-content:start}
 .field[hidden]{display:none}
 .field > label{font-size:.79rem;font-weight:600;color:var(--ink-2);letter-spacing:-.005em}
 .field > label .req{color:var(--pink);margin-left:1px}
@@ -573,7 +573,7 @@ main section[id],.region[id],.ad-block[id],.dinst[id]{scroll-margin-top:calc(var
 .select-wrap{position:relative}
 .select-wrap::after{content:"";position:absolute;right:14px;top:50%;width:6px;height:6px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .select-wrap select{padding-right:32px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start;align-content:flex-start}
 .chip{position:relative;display:block}
 .chip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;z-index:1}
 .chip span{display:block;padding:9px 14px;border-radius:2px;border:1px solid var(--line-2);background:#fff;font-size:.84rem;font-weight:500;color:var(--ink-2);transition:all .18s;cursor:pointer;white-space:nowrap;letter-spacing:-.01em}
@@ -1191,7 +1191,7 @@ body.is-locked{overflow:hidden}
       <div>
         <h4 style="font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:16px">설치 절차</h4>
         <ol class="proc">
-          <li><b>상담</b><span>사용 중인 멸균기 대수와 월 사용량을 확인합니다.</span></li>
+          <li><b>상담</b><span>사용 중인 오토클레이브 대수와 월 사용량을 확인합니다.</span></li>
           <li><b>현장 확인</b><span>설치 위치와 배관 동선을 확인하고 일정을 정합니다.</span></li>
           <li><b>설치·시운전</b><span>연결 후 생산·보충까지 시운전하고 사용 방법을 안내합니다.</span></li>
           <li><b>정기 관리</b><span>4개월 주기로 방문해 점검하고 관리 카드에 기록합니다.</span></li>
@@ -1465,10 +1465,28 @@ body.is-locked{overflow:hidden}
           <div class="select-wrap">
             <select id="f-model" name="model">
               <option value="미확인">선택 안 함</option>
-              <option value="오스템">오스템</option>
-              <option value="신흥">신흥</option>
-              <option value="네오바이오텍">네오바이오텍</option>
-              <option value="덴티움">덴티움</option>
+              <optgroup label="국내 브랜드">
+                <option value="오스템 K3">오스템임플란트 K3</option>
+                <option value="오스템 K5">오스템임플란트 K5 (K5 스윙암)</option>
+                <option value="신흥 타우러스">신흥 타우러스 (TAURUS)</option>
+                <option value="덴티스 루비스">덴티스 루비스 체어 (LUVIS)</option>
+                <option value="메가젠">메가젠임플란트 (N2)</option>
+                <option value="한림포인트">한림포인트(한림덴텍) HL-2060</option>
+                <option value="스카이덴탈">스카이덴탈(에이치디엑스) N2080</option>
+                <option value="네오바이오텍">네오바이오텍 M3</option>
+                <option value="덴티움">덴티움 레인보우 체어</option>
+                <option value="프로메디칼">프로메디칼 AJ10</option>
+              </optgroup>
+              <optgroup label="수입 브랜드">
+                <option value="KaVo">KaVo (에스테티카 · uniQ)</option>
+                <option value="시로나">덴츠플라이 시로나 (SINIUS · Teneo)</option>
+                <option value="벨몬트">다카라벨몬트 (CLESTA · EURUS)</option>
+                <option value="플란메카">플란메카 (Compact i · Primus)</option>
+                <option value="A-dec">A-dec (300 · 400 · 500)</option>
+                <option value="모리타">모리타 (Signity)</option>
+                <option value="기타 수입">기타 수입 브랜드</option>
+              </optgroup>
+              <option value="개원 예정">개원 예정 · 모델 미정</option>
               <option value="기타">기타 (직접 입력)</option>
             </select>
           </div>
@@ -1489,7 +1507,7 @@ body.is-locked{overflow:hidden}
           </div>
         </div>
         <div class="field">
-          <label for="f-autoclaves">멸균기 대수</label>
+          <label for="f-autoclaves">오토클레이브 대수</label>
           <div class="select-wrap">
             <select id="f-autoclaves" name="autoclaves">
               <option value="해당 없음">해당 없음</option>
@@ -1804,7 +1822,7 @@ body.is-locked{overflow:hidden}
       var el = form.querySelector('input[name="' + name + '"]:checked');
       return el ? el.value : '';
     }
-    if (modelSel && modelOther) modelSel.addEventListener('change', function(){ modelOther.hidden = modelSel.value !== '기타'; });
+    if (modelSel && modelOther) modelSel.addEventListener('change', function(){ modelOther.hidden = modelSel.value.indexOf('기타') !== 0; });
     $$('input[name="chairs"]', form).forEach(function(r){
       r.addEventListener('change', function(){
         if (chairHint) chairHint.hidden = radioVal('chairs') !== '8대 이상';
@@ -1832,7 +1850,7 @@ body.is-locked{overflow:hidden}
       if (!okChairs) { chairsField.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
 
       var model = modelSel ? modelSel.value : '';
-      if (model === '기타') {
+      if (model.indexOf('기타') === 0) {
         var other = ($('#f-model-other').value || '').trim();
         model = '기타' + (other ? ' - ' + other : '');
       }
@@ -1856,7 +1874,7 @@ body.is-locked{overflow:hidden}
         ['치과명', data.clinic],
         ['연락처', data.phone],
         ['병원 구분', data.hospital],
-        ['유니트체어 대수', data.chairs + ' · 멸균기 ' + data.autoclaves],
+        ['유니트체어 대수', data.chairs + ' · 오토클레이브 ' + data.autoclaves],
         ['관심 제품', data.product]
       ];
       var submitBtn = form.querySelector('button[type="submit"]');
@@ -1885,7 +1903,7 @@ body.is-locked{overflow:hidden}
         '병원 구분': data.hospital,
         '지역': data.region,
         '유니트체어 대수': data.chairs,
-        '멸균기 대수': data.autoclaves,
+        '오토클레이브 대수': data.autoclaves,
         '관심 제품': data.product,
         '설치 경험': data.experience,
         '문의 내용': data.message || '-',
@@ -1899,7 +1917,7 @@ body.is-locked{overflow:hidden}
           '병원 구분: ' + data.hospital,
           '지역: ' + data.region,
           '유니트체어 대수: ' + data.chairs,
-          '멸균기 대수: ' + data.autoclaves,
+          '오토클레이브 대수: ' + data.autoclaves,
           '관심 제품: ' + data.product,
           '설치 경험: ' + data.experience,
           '문의 내용: ' + (data.message || '-')
