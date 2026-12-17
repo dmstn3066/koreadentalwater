@@ -1450,7 +1450,7 @@ body.is-locked{overflow:hidden}
     <div class="sec-head">
       <p class="eyebrow">Solution 03 · 체어 배관 교체</p>
       <h2>노후 배관까지,<br>수입 배관으로 교체합니다</h2>
-      <p class="lead">유니트체어 내부에서 기계실까지 이어지는 진료수 배관을 PE 영국산 수입 배관으로 교체합니다. 오래된 배관 안쪽에 쌓인 바이오필름과 석회, 막힘 문제를 근본적으로 정리하고, 유니트체어정수시스템과 함께 쓰면 배관 관리가 한결 수월해집니다.</p>
+      <p class="lead">유니트체어 내부에서 기계실까지 이어지는 진료수 배관을 PE 영국산 수입 배관으로 교체합니다. 배관은 오래될수록 계절 온도차와 수압에 약해져 누수 위험이 커지기 때문에, 내압·내구성이 검증된 영국산 수입 PE 수관으로 미리 바꿔 두는 것이 안전합니다. 유니트체어정수시스템과 함께 쓰면 배관 관리도 한결 수월해집니다.</p>
     </div>
 
     <div class="pipe-grid">
@@ -1458,7 +1458,7 @@ body.is-locked{overflow:hidden}
         <span class="pi"><svg class="i"><use href="#i-box"/></svg></span>
         <span class="k">사용 자재</span>
         <h3>PE 영국산 수입 배관</h3>
-        <p>내구성과 내식성이 우수한 수입 배관을 사용해 진료수 변질과 이물질, 냄새를 억제합니다.</p>
+        <p>내압·내구성이 검증된 영국산 PE 수관을 사용합니다. 여름 고온과 겨울 한파의 온도차, 수압을 견디는 재질로 진료수 변질과 이물질, 냄새도 억제합니다.</p>
       </article>
       <article class="pipe-card">
         <span class="pi"><svg class="i"><use href="#i-flow"/></svg></span>
@@ -1469,8 +1469,8 @@ body.is-locked{overflow:hidden}
       <article class="pipe-card">
         <span class="pi"><svg class="i"><use href="#i-shield"/></svg></span>
         <span class="k">기대 효과</span>
-        <h3>바이오필름·석회·막힘 해소</h3>
-        <p>노후 배관에 쌓인 바이오필름과 석회, 막힘 문제를 근본적으로 해결합니다. 유니트체어정수시스템과 병행하면 배관 관리가 최적화됩니다.</p>
+        <h3>누수 위험을 줄이고, 배관은 새것으로</h3>
+        <p>열팽창과 수압을 견디는 수입 PE 수관으로 교체해 누수 위험을 줄입니다. 오래된 배관 안쪽의 바이오필름도 함께 정리되어 배관 관리가 수월해집니다.</p>
       </article>
       <article class="pipe-card">
         <span class="pi"><svg class="i"><use href="#i-cal"/></svg></span>
@@ -1693,6 +1693,7 @@ body.is-locked{overflow:hidden}
         <p><span class="req">*</span> 표시는 필수 항목입니다</p>
       </div>
       <div class="form-grid">
+        <p class="form-sep">병원 기본 정보</p>
         <div class="field">
           <label for="f-clinic">치과명<span class="req">*</span></label>
           <input id="f-clinic" name="clinic" type="text" placeholder="예) 튼튼치과의원" autocomplete="organization">
@@ -1710,6 +1711,24 @@ body.is-locked{overflow:hidden}
             <label class="chip"><input type="radio" name="hospital" value="기존 운영 병원"><span>기존 운영 병원</span></label>
           </div>
           <span class="err">병원 구분을 선택해 주세요.</span>
+        </div>
+
+        <div class="field">
+          <label for="f-region">방문 지역</label>
+          <div class="select-wrap">
+            <select id="f-region" name="region">
+              <option value="대구·경북">대구·경북</option>
+              <option value="부산·경남">부산·경남</option>
+              <option value="대전·충청">대전·충청</option>
+              <option value="광주·전라">광주·전라</option>
+              <option value="수원·원거리(일정 협의)">수원·원거리(일정 협의)</option>
+              <option value="기타 지역">기타 지역</option>
+            </select>
+          </div>
+        </div>
+        <div class="field span2">
+          <label for="f-address">치과 주소</label>
+          <input id="f-address" name="address" type="text" placeholder="예) 시·구·동 또는 도로명 주소" autocomplete="street-address">
         </div>
 
         <p class="form-sep">유니트체어 정보</p>
@@ -1755,7 +1774,7 @@ body.is-locked{overflow:hidden}
           </div>
         </div>
 
-        <p class="form-sep">오토클레이브 · 방문 지역</p>
+        <p class="form-sep">오토클레이브 정보</p>
 
         <div class="field">
           <label for="f-autoclaves">오토클레이브 대수</label>
@@ -1769,23 +1788,6 @@ body.is-locked{overflow:hidden}
               <option value="5대 이상">5대 이상</option>
             </select>
           </div>
-        </div>
-        <div class="field span2">
-          <label for="f-region">지역</label>
-          <div class="select-wrap">
-            <select id="f-region" name="region">
-              <option value="대구·경북">대구·경북</option>
-              <option value="부산·경남">부산·경남</option>
-              <option value="대전·충청">대전·충청</option>
-              <option value="광주·전라">광주·전라</option>
-              <option value="수원·원거리(일정 협의)">수원·원거리(일정 협의)</option>
-              <option value="기타 지역">기타 지역</option>
-            </select>
-          </div>
-        </div>
-        <div class="field full">
-          <label for="f-address">치과 주소</label>
-          <input id="f-address" name="address" type="text" placeholder="예) 시·구·동 또는 도로명 주소" autocomplete="street-address">
         </div>
 
         <p class="form-sep">관심 제품 · 문의 내용</p>
@@ -2218,7 +2220,7 @@ body.is-locked{overflow:hidden}
 })();
 </script>
 <script>
-/* 히어로 배너 5종 · 2초 자동 전환 */
+/* 히어로 배너 5종 · 2.5초 자동 전환 */
 (function(){
   "use strict";
   var slider = document.getElementById('heroSlider');
@@ -2228,7 +2230,7 @@ body.is-locked{overflow:hidden}
   var dots = Array.prototype.slice.call(slider.querySelectorAll('.hero-dot'));
   var prevBtn = slider.querySelector('.hero-arrow--prev');
   var nextBtn = slider.querySelector('.hero-arrow--next');
-  var DELAY = 2000;
+  var DELAY = 2500;
   var index = 0, timer = null, hovering = false, focusVisible = false;
   /* 호버(마우스)가 실제로 있는 기기에서만 멈춤을 건다. 모바일 터치는 mouseenter만 1회 발생하고
      mouseleave가 오지 않아 자동 전환이 영원히 멈출 수 있으므로 아예 등록하지 않는다. */
