@@ -238,8 +238,9 @@ main section[id],.region[id],.ad-block[id],.dinst[id]{scroll-margin-top:calc(var
 .hero-slider{position:relative}
 /* 스테이지 높이는 모든 슬라이드가 같다 → 배너가 바뀌어도 아래 SECTION이 위아래로 흔들리지 않는다.
    슬라이드를 같은 칸에 겹쳐 두고, 가장 큰 슬라이드가 높이를 정한다. */
+/* PC(≥900)에서만 슬라이드를 겹쳐 한 높이로 묶는다 → 모바일은 아래에서 활성 슬라이드 높이에 맞춘다 */
 .hero-stage{position:relative;isolation:isolate;touch-action:pan-y;display:grid}
-@media (min-width:768px){ .hero-stage{min-height:clamp(320px,46vh,480px)} }
+@media (min-width:900px){ .hero-stage{min-height:clamp(320px,46vh,480px)} }
 @media (min-width:1024px){ .hero-stage{min-height:clamp(400px,55vh,560px)} }
 .hero-slide{
   grid-area:1/1;position:relative;min-width:0;width:100%;
@@ -282,6 +283,10 @@ main section[id],.region[id],.ad-block[id],.dinst[id]{scroll-margin-top:calc(var
 @media (min-width:480px){
   .split-media{width:auto;height:100%;max-width:100%}
 }
+/* 태블릿(480~899): 스테이지 높이가 없으므로 세로 배너는 화면 세로(46vh)에 맞춰 줄이고 비율 그대로 */
+@media (min-width:480px) and (max-width:899px){
+  .split-media{width:min(100%,calc(clamp(320px,46vh,480px) * 0.6671));height:auto}
+}
 .split-eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.22em;color:var(--pink);text-transform:uppercase}
 .split-title{margin-top:14px;font-size:clamp(1.68rem,2.85vw,2.72rem);line-height:1.26;letter-spacing:-.045em;font-weight:800;color:var(--ink)}
 .split-title .hl{color:var(--pink);white-space:nowrap}
@@ -296,6 +301,16 @@ main section[id],.region[id],.ad-block[id],.dinst[id]{scroll-margin-top:calc(var
 @media (min-width:900px){
   .hero-split{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(24px,3.4vw,56px)}
   .split-copy{display:block;max-width:40rem;min-width:0}
+}
+
+/* 모바일(<900px): 겹침을 풀고 활성 슬라이드의 실제 높이가 스테이지 높이가 된다(JS가 height를 넣는다)
+   → 가로형 2번 배너가 나올 때 아래 빈 공간이 생기지 않고 SOLUTION 카드가 바로 붙는다. */
+@media (max-width:899px){
+  .hero-stage{display:block;min-height:0;overflow:hidden;transition:height .42s var(--ease)}
+  .hero-slide{position:absolute;top:0;left:0;width:100%}
+  .hero-slide.is-active{position:relative}
+  .hero-split{height:auto}
+  .hero-slide--banner .hero-banner{height:auto}
 }
 
 /* 컨트롤: 인디케이터 4개 + 좌/우 버튼 */
@@ -357,7 +372,7 @@ main section[id],.region[id],.ad-block[id],.dinst[id]{scroll-margin-top:calc(var
 
 /* compact phone: 히어로 + 2열 카드를 한 화면에 */
 @media (max-width:479px){
-  .hero{padding-top:calc(var(--header-h) + var(--quick-h) + 4px);padding-bottom:6px}
+  .hero{padding-top:calc(var(--header-h) + var(--quick-h) + 10px);padding-bottom:6px}
   .hero-grid{gap:10px}
   .hero h1{font-size:clamp(1.72rem,7.7vw,2.05rem);line-height:1.14;letter-spacing:-.045em}
   .hero .lead{margin-top:8px;font-size:.82rem;line-height:1.58;max-width:22rem}
@@ -1078,7 +1093,7 @@ body.is-locked{overflow:hidden}
           <div class="stat">
             <span class="k">일반세균 관리 기준</span>
             <strong>100 CFU/mL 이하</strong>
-            <span class="sub">치협·CDC 권장 기준</span>
+            <span class="sub">보건복지부 치과감염관리 표준정책 매뉴얼 기준</span>
           </div>
           <div class="stat">
             <span class="k">커버 범위</span>
@@ -1092,7 +1107,7 @@ body.is-locked{overflow:hidden}
             <span class="fi"><svg class="i"><use href="#i-shield"/></svg></span>
             <div>
               <h3>안심 진료수 기준</h3>
-              <p>대한치과의사협회·CDC 권장 기준에 맞춰 진료수를 관리합니다.</p>
+              <p>보건복지부 「치과감염관리 표준정책 매뉴얼」의 먹는물 수질기준(일반세균 100 CFU/mL 이하)에 맞춰 진료수를 관리합니다.</p>
             </div>
           </li>
           <li>
@@ -1204,7 +1219,7 @@ body.is-locked{overflow:hidden}
         <table class="spec">
           <tbody>
             <tr><th>적용 대상</th><td>치과 유니트체어 진료수 라인</td></tr>
-            <tr><th>관리 기준</th><td>일반세균 100 CFU/mL 이하<small>치협·CDC 권장 기준</small></td></tr>
+            <tr><th>관리 기준</th><td>일반세균 100 CFU/mL 이하<small>보건복지부 치과감염관리 표준정책 매뉴얼 기준</small></td></tr>
             <tr><th>케어 구간</th><td>내경 0.5~2mm 미세 수관</td></tr>
             <tr><th>연결 기기</th><td>핸드피스 · 스케일러 · 오토컵</td></tr>
             <tr><th>수압 관리</th><td>병원 환경에 맞게 승압·감압 조절<small>수압이 약한 치과는 승압, 센 치과는 감압해 적정 수압 유지</small></td></tr>
@@ -2163,6 +2178,17 @@ body.is-locked{overflow:hidden}
   var DELAY = 3000;
   var index = 0, timer = null, hovering = false, focusVisible = false;
 
+  /* 모바일(<900px)에서는 스테이지 높이를 활성 슬라이드의 실제 높이에 맞춘다.
+     PC(≥900px)는 겹친 슬라이드 중 가장 큰 높이를 CSS가 그대로 쓴다(인라인 height 제거). */
+  var MOBILE = window.matchMedia('(max-width: 899px)');
+  function syncHeight(){
+    if (!MOBILE.matches) { stage.style.height = ''; return; }
+    var a = slides[index];
+    if (!a) return;
+    var h = a.getBoundingClientRect().height;
+    if (h > 0) stage.style.height = h + 'px';
+  }
+
   function paint(){
     slides.forEach(function(s, n){
       var on = n === index;
@@ -2174,6 +2200,7 @@ body.is-locked{overflow:hidden}
       d.classList.toggle('is-active', on);
       if (on) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
     });
+    syncHeight();
   }
   function go(i, fromUser){
     index = (i + slides.length) % slides.length;
@@ -2236,6 +2263,16 @@ body.is-locked{overflow:hidden}
 
   paint();
   start();
+
+  /* 이미지 로드·폰트 로드·화면 회전·리사이즈 뒤 높이 재계산 */
+  Array.prototype.forEach.call(slider.querySelectorAll('.hero-slide img'), function(img){
+    if (!img.complete) img.addEventListener('load', syncHeight);
+  });
+  window.addEventListener('load', syncHeight);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(syncHeight); }
+  var rzTimer = null;
+  window.addEventListener('resize', function(){ clearTimeout(rzTimer); rzTimer = setTimeout(syncHeight, 100); });
+  if (MOBILE.addEventListener) MOBILE.addEventListener('change', syncHeight);
 })();
 </script>
 </body>
