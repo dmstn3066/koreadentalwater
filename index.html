@@ -1450,6 +1450,10 @@ body.is-locked{overflow:hidden}
           <span class="err">연락 가능한 번호를 입력해 주세요.</span>
         </div>
         <div class="field">
+          <label for="f-address">치과 주소</label>
+          <input id="f-address" name="address" type="text" placeholder="예) 대구 북구 태암남로1길 17 또는 시·구·동" autocomplete="street-address">
+        </div>
+        <div class="field">
           <label>병원 구분<span class="req">*</span></label>
           <div class="chips" role="radiogroup" aria-label="병원 구분">
             <label class="chip"><input type="radio" name="hospital" value="신규 개원 예정"><span>신규 개원 예정</span></label>
@@ -1845,6 +1849,7 @@ body.is-locked{overflow:hidden}
       var data = {
         clinic: clinic.value.trim(),
         phone: phone.value.trim(),
+        address: ($('#f-address').value || '').trim(),
         hospital: radioVal('hospital'),
         model: model || '미확인',
         region: $('#f-region').value,
@@ -1861,6 +1866,7 @@ body.is-locked{overflow:hidden}
       var rows = [
         ['치과명', data.clinic],
         ['연락처', data.phone],
+        ['치과 주소', data.address || '-'],
         ['병원 구분', data.hospital],
         ['유니트체어 대수', data.chairs + ' · 오토클레이브 ' + data.autoclaves],
         ['관심 제품', data.product]
@@ -1888,6 +1894,7 @@ body.is-locked{overflow:hidden}
         '_captcha': 'false',
         '치과명': data.clinic,
         '연락처': data.phone,
+        '치과 주소': data.address || '-',
         '병원 구분': data.hospital,
         '지역': data.region,
         '유니트체어 대수': data.chairs,
@@ -1902,6 +1909,7 @@ body.is-locked{overflow:hidden}
         var lines = [
           '치과명: ' + data.clinic,
           '연락처: ' + data.phone,
+          '치과 주소: ' + (data.address || '-'),
           '병원 구분: ' + data.hospital,
           '지역: ' + data.region,
           '유니트체어 대수: ' + data.chairs,
