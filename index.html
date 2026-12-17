@@ -1450,16 +1450,16 @@ body.is-locked{overflow:hidden}
           <span class="err">연락 가능한 번호를 입력해 주세요.</span>
         </div>
         <div class="field">
-          <label for="f-address">치과 주소</label>
-          <input id="f-address" name="address" type="text" placeholder="예) 대구 북구 태암남로1길 17 또는 시·구·동" autocomplete="street-address">
-        </div>
-        <div class="field">
           <label>병원 구분<span class="req">*</span></label>
           <div class="chips" role="radiogroup" aria-label="병원 구분">
             <label class="chip"><input type="radio" name="hospital" value="신규 개원 예정"><span>신규 개원 예정</span></label>
             <label class="chip"><input type="radio" name="hospital" value="기존 운영 병원"><span>기존 운영 병원</span></label>
           </div>
           <span class="err">병원 구분을 선택해 주세요.</span>
+        </div>
+        <div class="field full">
+          <label for="f-address">치과 주소</label>
+          <input id="f-address" name="address" type="text" placeholder="예) 대구 북구 태암남로1길 17 또는 시·구·동" autocomplete="street-address">
         </div>
 
         <p class="form-sep">장비 정보</p>
