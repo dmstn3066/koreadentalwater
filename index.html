@@ -253,6 +253,7 @@ main section[id],.region[id],.ad-block[id],.dinst[id]{scroll-margin-top:calc(var
 .hero-slide--banner{display:flex;align-items:center;justify-content:center}
 .hero-banner{display:block;width:100%;height:100%}
 /* 원본 종횡비 유지: 가로 100% + height:auto (늘리거나 압축하지 않는다) */
+.hero-banner picture{display:block;width:100%}
 .hero-banner img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;border-radius:12px}
 
 /* PC: 슬라이드를 같은 칸에 겹치고, 2번 가로 배너가 컨테이너 가로폭 100%로 스테이지 높이를 정한다 */
@@ -303,14 +304,24 @@ main section[id],.region[id],.ad-block[id],.dinst[id]{scroll-margin-top:calc(var
   .split-copy{display:block;max-width:40rem;min-width:0}
 }
 
-/* 모바일(<900px): 겹침을 풀고 활성 슬라이드의 실제 높이가 스테이지 높이가 된다(JS가 height를 넣는다)
-   → 가로형 2번 배너가 나올 때 아래 빈 공간이 생기지 않고 SOLUTION 카드가 바로 붙는다. */
+/* 모바일(<900px): 네 슬라이드가 모두 같은 한 높이를 쓴다.
+   스테이지 높이 = 가로폭 기준 2:3 세로 배너 한 장(390px 화면에서 350×525) 하나로 고정.
+   슬라이드는 그 칸에 겹쳐 두고 활성 슬라이드만 보인다 → 1·2·3·4번을 넘겨도 아래 SOLUTION 카드가 1px도 움직이지 않는다. */
 @media (max-width:899px){
-  .hero-stage{display:block;min-height:0;overflow:hidden;transition:height .42s var(--ease)}
-  .hero-slide{position:absolute;top:0;left:0;width:100%}
-  .hero-slide.is-active{position:relative}
-  .hero-split{height:auto}
-  .hero-slide--banner .hero-banner{height:auto}
+  .hero-stage{display:block;position:relative;width:100%;aspect-ratio:2/3;max-height:min(calc(100svh - 170px),640px);overflow:hidden}
+  .hero-slide{position:absolute;inset:0;width:100%;height:100%}
+  /* 1번: 2:3 칸 안에서 제목·설명·버튼·진료실 사진이 위아래로 붕 뜨지 않게 세로로 채운다(사진이 남는 높이를 가져간다) */
+  .hero-slide--main{display:flex;flex-direction:column;justify-content:center}
+  .hero-slide--main .hero-grid{display:flex;flex-direction:column;justify-content:center;width:100%;height:100%;gap:clamp(18px,4.4vw,30px)}
+  .hero-slide--main .hero-copy{flex:0 0 auto}
+  .hero-slide--main .hero-figure{flex:1 1 auto;min-height:0}
+  .hero-slide--main .hero-figure img{max-height:100%;width:auto;max-width:100%;object-fit:contain}
+  .hero-slide--banner{display:flex;align-items:center;justify-content:center}
+  .hero-banner{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+  .hero-banner picture{height:100%}
+  .hero-banner img{width:100%;height:100%;object-fit:contain}
+  .hero-split{height:100%}
+  .split-media{width:auto;height:100%;max-width:100%}
 }
 
 /* 컨트롤: 인디케이터 4개 + 좌/우 버튼 */
@@ -863,7 +874,10 @@ body.is-locked{overflow:hidden}
 
         <div class="hero-slide hero-slide--banner" aria-hidden="true">
           <a class="hero-banner" href="#distilled" aria-label="오토클레이브 보충수 병원 자체 생산 시스템 — 오토클레이브 정제수 자동생성장치 보기">
-            <img src="hero-banner-1.jpg" alt="오토클레이브 보충수를 병원에서 직접 생산하는 시스템 안내 배너" width="1660" height="948" decoding="async">
+            <picture>
+              <source media="(max-width: 899px)" srcset="hero-banner-1-mobile.jpg">
+              <img src="hero-banner-1.jpg" alt="오토클레이브 보충수를 병원에서 직접 생산하는 시스템 안내 배너" width="1660" height="948" decoding="async">
+            </picture>
           </a>
         </div>
 
@@ -2178,16 +2192,8 @@ body.is-locked{overflow:hidden}
   var DELAY = 3000;
   var index = 0, timer = null, hovering = false, focusVisible = false;
 
-  /* 모바일(<900px)에서는 스테이지 높이를 활성 슬라이드의 실제 높이에 맞춘다.
-     PC(≥900px)는 겹친 슬라이드 중 가장 큰 높이를 CSS가 그대로 쓴다(인라인 height 제거). */
-  var MOBILE = window.matchMedia('(max-width: 899px)');
-  function syncHeight(){
-    if (!MOBILE.matches) { stage.style.height = ''; return; }
-    var a = slides[index];
-    if (!a) return;
-    var h = a.getBoundingClientRect().height;
-    if (h > 0) stage.style.height = h + 'px';
-  }
+  /* 스테이지 높이는 CSS가 정한다: 모바일은 2:3 한 높이(모든 슬라이드 동일), PC는 겹친 슬라이드 중 가장 큰 높이.
+     슬라이드를 넘길 때 높이가 변하지 않으므로 JS로 높이를 만지지 않는다. */
 
   function paint(){
     slides.forEach(function(s, n){
@@ -2200,7 +2206,6 @@ body.is-locked{overflow:hidden}
       d.classList.toggle('is-active', on);
       if (on) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
     });
-    syncHeight();
   }
   function go(i, fromUser){
     index = (i + slides.length) % slides.length;
@@ -2263,16 +2268,6 @@ body.is-locked{overflow:hidden}
 
   paint();
   start();
-
-  /* 이미지 로드·폰트 로드·화면 회전·리사이즈 뒤 높이 재계산 */
-  Array.prototype.forEach.call(slider.querySelectorAll('.hero-slide img'), function(img){
-    if (!img.complete) img.addEventListener('load', syncHeight);
-  });
-  window.addEventListener('load', syncHeight);
-  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(syncHeight); }
-  var rzTimer = null;
-  window.addEventListener('resize', function(){ clearTimeout(rzTimer); rzTimer = setTimeout(syncHeight, 100); });
-  if (MOBILE.addEventListener) MOBILE.addEventListener('change', syncHeight);
 })();
 </script>
 </body>
