@@ -557,7 +557,7 @@ main section[id],.region[id],.ad-block[id],.dinst[id]{scroll-margin-top:calc(var
 .form-head p{font-size:.74rem;color:var(--muted)}
 .form-head p .req{color:var(--pink)}
 .form-grid{display:grid;gap:12px;margin-top:18px}
-@media (min-width:600px){ .form-grid{grid-template-columns:1fr 1fr;gap:12px} .form-grid .full{grid-column:1 / -1} }
+@media (min-width:600px){ .form-grid{grid-template-columns:1fr 1fr;gap:12px} .form-grid .full{grid-column:1 / -1} .form-grid .span2{grid-column:span 2} }
 @media (min-width:1200px){ .form-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 14px} }
 .field{display:grid;gap:6px;min-width:0;align-content:start}
 .field[hidden]{display:none}
@@ -595,7 +595,7 @@ main section[id],.region[id],.ad-block[id],.dinst[id]{scroll-margin-top:calc(var
 .f-brand .brand{font-size:14px}
 .f-brand p{margin-top:10px;font-size:.78rem;color:var(--muted);line-height:1.7}
 .f-info{display:grid;gap:4px;font-size:.78rem;color:var(--muted);line-height:1.65;min-width:0}
-.f-info b{color:var(--ink-2);font-weight:600;margin-right:6px}
+.f-info b{color:var(--ink-2);font-weight:600;margin-right:8px;display:inline-block;min-width:4.1em}
 .f-info a:hover{color:var(--pink-d)}
 .f-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.78rem;color:var(--muted)}
 .f-links a:hover{color:var(--ink)}
@@ -1523,14 +1523,14 @@ body.is-locked{overflow:hidden}
           <p class="hint" id="chairHint" hidden><svg class="i"><use href="#i-box"/></svg><span>유니트체어 최대 8대까지 지원되며, 8대 이상은 유니트체어정수시스템을 추가 설치해야 합니다. 상담 시 병원 유니트체어 수에 맞춰 구성을 안내드립니다.</span></p>
           <span class="err">유니트체어 대수를 선택해 주세요.</span>
         </div>
-        <div class="field">
+        <div class="field span2">
           <label>기존 유니트체어정수시스템 사용 경험</label>
           <div class="chips" role="radiogroup" aria-label="기존 유니트체어정수시스템 사용 경험">
             <label class="chip"><input type="radio" name="experience" value="있음 (타사 제품 등)"><span>있음 (타사 제품 등)</span></label>
             <label class="chip"><input type="radio" name="experience" value="없음 (첫 설치)"><span>없음 (첫 설치)</span></label>
           </div>
         </div>
-        <div class="field">
+        <div class="field full">
           <label>관심 제품</label>
           <div class="chips" role="radiogroup" aria-label="관심 제품">
             <label class="chip"><input type="radio" name="product" value="유니트체어정수시스템" checked><span>유니트체어정수시스템</span></label>
@@ -1564,7 +1564,7 @@ body.is-locked{overflow:hidden}
       <p>치과 진료수 · 오토클레이브 정제수 전문 관리<br>설치부터 정기관리, AS까지</p>
     </div>
     <div class="f-info">
-      <span><b>상호</b> 코리아덴탈정수산업 (Korea Dental Water System · 코리아정수기)</span>
+      <span><b>상호</b> 코리아덴탈정수산업 (코리아정수기)</span>
       <span><b>대표자</b> 곽순교</span>
       <span><b>주소</b> 대구광역시 북구 태암남로1길 17</span>
       <span><b>문의</b> <a href="tel:01045050144">010-4505-0144</a></span>
