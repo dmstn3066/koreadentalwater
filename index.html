@@ -1802,7 +1802,7 @@ body.is-locked{overflow:hidden}
 
   /* form */
   var form = $('#inquiryForm'), done = $('#dlg-done');
-  var FORM_ENDPOINT = 'https://flowform.to/dmstn3066@gmail.com';
+  var FORM_ENDPOINT = 'https://flowform.to/koreadental22@gmail.com';
   var statusEl = $('#formStatus');
   function setStatus(msg){ if (statusEl) { statusEl.textContent = msg || ''; statusEl.hidden = !msg; } }
   function digits(s){ return (s || '').replace(/[^0-9]/g, ''); }
@@ -1921,7 +1921,7 @@ body.is-locked{overflow:hidden}
           '설치 경험: ' + data.experience,
           '문의 내용: ' + (data.message || '-')
         ];
-        var href = 'mailto:dmstn3066@gmail.com'
+        var href = 'mailto:koreadental22@gmail.com'
           + '?subject=' + encodeURIComponent('[홈페이지 문의] ' + data.clinic)
           + '&body=' + encodeURIComponent(lines.join('\n'));
         try { window.location.href = href; } catch (err) {}
