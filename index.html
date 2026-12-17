@@ -1769,6 +1769,26 @@ body.is-locked{overflow:hidden}
         <p class="form-sep">오토클레이브 정보</p>
 
         <div class="field">
+          <label for="f-ac-brand">사용 중인 오토클레이브 브랜드</label>
+          <div class="select-wrap">
+            <select id="f-ac-brand" name="autoclave_brand">
+              <option value="선택 안 함">선택 안 함</option>
+              <option value="한신메디칼">한신메디칼</option>
+              <option value="디보바인">디보바인</option>
+              <option value="홍익메디칼">홍익메디칼</option>
+              <option value="엠케이티 (MK클라브)">엠케이티 (MK클라브)</option>
+              <option value="델타메디칼 (델타클라브)">델타메디칼 (델타클라브)</option>
+              <option value="퍼슨메디칼">퍼슨메디칼</option>
+              <option value="한성의료산업 (HS한성)">한성의료산업 (HS한성)</option>
+              <option value="SKS메디칼">SKS메디칼</option>
+              <option value="신흥">신흥</option>
+              <option value="개원 예정 / 미정">개원 예정 / 미정</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
           <label for="f-autoclaves">오토클레이브 대수</label>
           <div class="select-wrap">
             <select id="f-autoclaves" name="autoclaves">
@@ -2109,6 +2129,7 @@ body.is-locked{overflow:hidden}
         region: $('#f-region').value,
         chairs: radioVal('chairs'),
         autoclaves: $('#f-autoclaves').value,
+        autoclave_brand: $('#f-ac-brand') ? $('#f-ac-brand').value : '',
         experience: radioVal('experience') || '미선택',
         product: radioVal('product') || '유니트체어정수시스템',
         message: $('#f-msg').value.trim(),
@@ -2122,7 +2143,7 @@ body.is-locked{overflow:hidden}
         ['연락처', data.phone],
         ['치과 주소', data.address || '-'],
         ['병원 구분', data.hospital],
-        ['유니트체어 대수', data.chairs + ' · 오토클레이브 ' + data.autoclaves],
+        ['유니트체어 대수', data.chairs + ' · 오토클레이브 ' + data.autoclaves + (data.autoclave_brand && data.autoclave_brand !== '선택 안 함' ? ' (' + data.autoclave_brand + ')' : '')],
         ['관심 제품', data.product]
       ];
       var submitBtn = form.querySelector('button[type="submit"]');
@@ -2153,6 +2174,7 @@ body.is-locked{overflow:hidden}
         '지역': data.region,
         '유니트체어 대수': data.chairs,
         '오토클레이브 대수': data.autoclaves,
+        '오토클레이브 브랜드': data.autoclave_brand || '선택 안 함',
         '관심 제품': data.product,
         '설치 경험': data.experience,
         '문의 내용': data.message || '-',
@@ -2168,6 +2190,7 @@ body.is-locked{overflow:hidden}
           '지역: ' + data.region,
           '유니트체어 대수: ' + data.chairs,
           '오토클레이브 대수: ' + data.autoclaves,
+          '오토클레이브 브랜드: ' + (data.autoclave_brand || '선택 안 함'),
           '관심 제품: ' + data.product,
           '설치 경험: ' + data.experience,
           '문의 내용: ' + (data.message || '-')
