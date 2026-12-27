@@ -890,14 +890,13 @@ body.is-locked{overflow:hidden}
       <img class="brand-img" src="logo.png" alt="korea dental water system" width="900" height="254" decoding="async">
     </a>
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="#top" data-spy="top">개요</a>
-      <a href="#chair" data-spy="chair">체어정수시스템</a>
-      <a href="#distilled" data-spy="distilled">오토클레이브 정제수 자동생성장치</a>
-      <a href="#pipe" data-spy="pipe">체어 배관 교체</a>
-      <a href="#care" data-spy="care">정기관리</a>
-      <a href="#about" data-spy="about">회사소개</a>
+      <a href="/products/">체어정수시스템</a>
+      <a href="/autoclave/">오토클레이브 정제수 자동생성장치</a>
+      <a href="/#pipe" data-spy="pipe">체어 배관 교체</a>
+      <a href="/#care" data-spy="care">정기관리</a>
+      <a href="/about/">회사소개</a>
       <a href="/resources/">자료실</a>
-      <a href="#contact" data-spy="contact">문의</a>
+      <a href="/consult/">상담하기</a>
     </nav>
     <div class="header-tools">
       <span class="header-sep" aria-hidden="true"></span>
@@ -909,13 +908,13 @@ body.is-locked{overflow:hidden}
 </header>
 
 <nav class="quick-tabs" id="quickTabs" aria-label="빠른 이동">
-  <a href="#top" data-spy="top">개요</a>
-  <a href="#chair" data-spy="chair">체어정수시스템</a>
-  <a href="#distilled" data-spy="distilled">오토클레이브 정제수 자동생성장치</a>
-  <a href="#pipe" data-spy="pipe">체어 배관 교체</a>
-  <a href="#care" data-spy="care">정기관리</a>
+  <a href="/products/">체어정수시스템</a>
+  <a href="/autoclave/">오토클레이브 정제수 자동생성장치</a>
+  <a href="/#pipe" data-spy="pipe">체어 배관 교체</a>
+  <a href="/#care" data-spy="care">정기관리</a>
+  <a href="/about/">회사소개</a>
   <a href="/resources/">자료실</a>
-  <a href="#contact" data-spy="contact">문의</a>
+  <a href="/consult/">상담하기</a>
 </nav>
 
 <div class="scrim" id="scrim" aria-hidden="true"></div>
@@ -927,15 +926,15 @@ body.is-locked{overflow:hidden}
   </div>
   <nav class="drawer-nav" aria-label="전체 메뉴">
     <a href="#solution">솔루션</a>
-    <a href="#chair">유니트체어정수시스템</a>
-    <a href="#distilled">오토클레이브 정제수 자동생성장치</a>
-    <a href="#pipe">체어 배관 교체</a>
-    <a href="#care">정기관리 · AS</a>
+    <a href="/products/">유니트체어정수시스템</a>
+    <a href="/autoclave/">오토클레이브 정제수 자동생성장치</a>
+    <a href="/#pipe">체어 배관 교체</a>
+    <a href="/#care">정기관리 · AS</a>
     <a href="#region">설치 권역</a>
-    <a href="#about">회사소개</a>
+    <a href="/about/">회사소개</a>
     <a href="#faq">자주 묻는 질문</a>
     <a href="/resources/">자료실</a>
-    <a href="#contact">문의하기</a>
+    <a href="/consult/">상담하기</a>
   </nav>
   <div class="drawer-foot">
     <span class="micro">상담 · 고객센터</span>
@@ -1952,7 +1951,7 @@ body.is-locked{overflow:hidden}
       <a href="#faq">FAQ</a>
       <a href="#contact">문의하기</a>
       <a href="/products/">제품소개</a>
-      <a href="/autoclave/">정제수장치</a>
+      <a href="/autoclave/">오토클레이브 정제수 자동생성장치</a>
       <a href="/about/">설치권역</a>
       <a href="/resources/">자료실</a>
       <a href="/consult/">도입 상담하기</a>
@@ -2017,13 +2016,14 @@ body.is-locked{overflow:hidden}
       if (el) { spyIds.push(id); spySections.push(el); }
     }
   });
+  spyLinks = spyLinks.filter(function(a){ return spyIds.indexOf(a.getAttribute('data-spy')) >= 0; });
   function updateSpy(){
     if (!spySections.length) return;
     var y = window.pageYOffset || document.documentElement.scrollTop;
     var qt = $('#quickTabs');
     var qtH = (qt && window.getComputedStyle(qt).display !== 'none') ? qt.offsetHeight : 0;
     var probe = y + header.offsetHeight + qtH + 20;
-    var activeId = spyIds[0];
+    var activeId = null;
     for (var i = 0; i < spySections.length; i++) {
       if (spySections[i].getBoundingClientRect().top + y <= probe) activeId = spyIds[i];
     }
