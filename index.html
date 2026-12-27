@@ -225,12 +225,14 @@ main section[id],.region[id],.ad-block[id],.dinst[id]{scroll-margin-top:calc(var
 .x-btn{width:36px;height:36px;display:grid;place-items:center;border-radius:2px;color:var(--ink-2)}
 .x-btn:hover{background:var(--tint);color:var(--ink)}
 .x-btn .i{width:18px;height:18px}
-.drawer-nav{padding:10px 10px;overflow-y:auto}
-.drawer-nav a{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 12px;border-radius:2px;font-size:1rem;font-weight:600;letter-spacing:-.02em}
+.drawer-nav{padding:10px 20px 10px 24px;overflow-y:auto}
+.drawer-nav a{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 0;border-radius:2px;font-size:1rem;font-weight:600;letter-spacing:-.02em}
+.drawer-nav a::before{content:"";flex:none;width:14px;height:2px;border-radius:2px;background:var(--pink)}
+.drawer-nav a:not(:last-child){border-bottom:1px solid #F3F4F6}
 .drawer-nav a:hover{background:var(--tint)}
-.drawer-nav a span{font-size:.7rem;font-weight:700;color:var(--pink);letter-spacing:.1em;font-variant-numeric:tabular-nums}
-.drawer-foot{margin-top:auto;padding:20px 22px 26px;border-top:1px solid var(--line);display:grid;gap:10px}
-.drawer-foot .micro{font-size:.75rem;color:var(--muted)}
+.drawer-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px 24px;border-top:1px solid var(--line)}
+.drawer-foot .micro{font-size:.75rem;color:var(--muted);white-space:nowrap}
+.drawer-foot .btn{height:auto;padding:9px 18px;font-size:.82rem;line-height:1.25;border-radius:4px;white-space:nowrap;flex:none}
 .drawer-foot .tel{font-size:1.2rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 
 /* ---------- hero ---------- */
@@ -922,19 +924,19 @@ body.is-locked{overflow:hidden}
     <button class="x-btn" id="drawerClose" aria-label="메뉴 닫기"><svg class="i"><use href="#i-close"/></svg></button>
   </div>
   <nav class="drawer-nav" aria-label="전체 메뉴">
-    <a href="#solution"><span>01</span>솔루션</a>
-    <a href="#chair"><span>02</span>유니트체어정수시스템</a>
-    <a href="#distilled"><span>03</span>오토클레이브 정제수 자동생성장치</a>
-    <a href="#pipe"><span>04</span>체어 배관 교체</a>
-    <a href="#care"><span>05</span>정기관리 · AS</a>
-    <a href="#region"><span>06</span>설치 권역</a>
-    <a href="#about"><span>07</span>회사소개</a>
-    <a href="#faq"><span>08</span>자주 묻는 질문</a>
-    <a href="#contact"><span>09</span>문의하기</a>
+    <a href="#solution">솔루션</a>
+    <a href="#chair">유니트체어정수시스템</a>
+    <a href="#distilled">오토클레이브 정제수 자동생성장치</a>
+    <a href="#pipe">체어 배관 교체</a>
+    <a href="#care">정기관리 · AS</a>
+    <a href="#region">설치 권역</a>
+    <a href="#about">회사소개</a>
+    <a href="#faq">자주 묻는 질문</a>
+    <a href="#contact">문의하기</a>
   </nav>
   <div class="drawer-foot">
     <span class="micro">상담 · 고객센터</span>
-    <a class="btn btn--primary btn--full" href="#contact">제품 문의하기</a>
+    <a class="btn btn--primary" href="#contact">제품 문의하기</a>
   </div>
 </aside>
 
