@@ -811,15 +811,16 @@ main section[id],.region[id],.ad-block[id],.dinst[id]{scroll-margin-top:calc(var
 /* ---------- footer ---------- */
 .footer{border-top:1px solid var(--line);padding-block:clamp(32px,3.8vw,48px) calc(clamp(20px,2.4vw,26px) + env(safe-area-inset-bottom))}
 .footer-grid{display:grid;gap:20px}
-@media (min-width:860px){ .footer-grid{grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:clamp(24px,3vw,52px)} }
+@media (min-width:860px){ .footer-grid{grid-template-columns:auto minmax(280px,1.15fr) minmax(240px,1fr);align-items:start;gap:clamp(24px,3vw,48px)} }
 .f-brand .brand{font-size:14px}
 .footer-logo{display:block;height:112px;width:auto;max-width:100%}
 @media (max-width:520px){ .footer-logo{height:92px} }
 .f-brand p{margin-top:10px;font-size:.78rem;color:var(--muted);line-height:1.7}
 .f-info{display:grid;gap:4px;font-size:.78rem;color:var(--muted);line-height:1.65;min-width:0}
-.f-info b{color:var(--ink-2);font-weight:600;margin-right:8px;display:inline-block;min-width:4.1em}
+.f-info span{word-break:keep-all}
+.f-info b{color:var(--ink-2);font-weight:600;margin-right:8px;display:inline-block;min-width:4.1em;white-space:nowrap}
 .f-info a:hover{color:var(--pink-d)}
-.f-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.78rem;color:var(--muted)}
+.f-links{display:flex;flex-wrap:wrap;align-content:start;gap:8px 18px;font-size:.78rem;color:var(--muted);min-width:0}
 .f-links a:hover{color:var(--ink)}
 .f-copy{grid-column:1 / -1;border-top:1px solid var(--line);padding-top:16px;font-size:.71rem;color:#A6ABB2}
 
@@ -981,7 +982,7 @@ body.is-locked{overflow:hidden}
           <a class="hero-banner" href="#distilled" aria-label="오토클레이브 보충수 병원 자체 생산 시스템 — 오토클레이브 정제수 자동생성장치 보기">
             <picture>
               <source media="(max-width: 899px)" srcset="hero-banner-1-mobile.jpg?v=20261228">
-              <img src="hero-banner-1.jpg?v=20261228" alt="오토클레이브 보충수를 병원에서 직접 생산하는 시스템 안내 배너" width="1660" height="948" decoding="async">
+              <img src="hero-banner-1.jpg?v=20261228c" alt="오토클레이브 보충수를 병원에서 직접 생산하는 시스템 안내 배너" width="1344" height="767" decoding="async">
             </picture>
           </a>
         </div>
@@ -1046,8 +1047,8 @@ body.is-locked{overflow:hidden}
         <div class="hero-slide hero-slide--banner" aria-hidden="true">
           <a class="hero-banner" href="#chair" aria-label="진료실의 가장 흔한 질문, 선생님 이 물 마셔도 되나요? — 유니트체어정수시스템 보기">
             <picture>
-              <source media="(max-width: 899px)" srcset="hero-banner-4-mobile.jpg">
-              <img src="hero-banner-4-pc.jpg" alt="진료실의 가장 흔한 질문 선생님 이 물 마셔도 되나요? 에 네! 라고 답하는 코리아덴탈정수산업 진료수 안내 배너" width="1600" height="900" decoding="async">
+              <source media="(max-width: 899px)" srcset="hero-banner-4-mobile.jpg?v=20261228c">
+              <img src="hero-banner-4-pc.jpg?v=20261228c" alt="진료실의 가장 흔한 질문 선생님 이 물 마셔도 되나요? 에 네! 라고 답하는 코리아덴탈정수산업 진료수 안내 배너" width="1600" height="900" decoding="async">
             </picture>
           </a>
         </div>
