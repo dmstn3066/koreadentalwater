@@ -725,8 +725,12 @@ main section[id],.region[id],.ad-block[id],.dinst[id]{scroll-margin-top:calc(var
 .faq-item.is-open .faq-q .ic{transform:rotate(45deg);color:var(--pink)}
 .a-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}
 .faq-item.is-open .a-wrap{grid-template-rows:1fr}
-.a-inner{overflow:hidden}
-.a-inner p{padding:0 30px 20px 30px;font-size:.88rem;color:var(--ink-3);line-height:1.82}
+.a-inner{overflow:hidden;word-break:keep-all;overflow-wrap:break-word}
+.a-inner p{padding:0 30px 14px 30px;font-size:.88rem;color:var(--ink-3);line-height:1.82;word-break:keep-all;overflow-wrap:break-word}
+.a-inner ul.faq-pts{margin:0;padding:0 30px 14px 46px;list-style:disc;display:flex;flex-direction:column;gap:8px;font-size:.88rem;color:var(--ink-3);word-break:keep-all;overflow-wrap:break-word}
+.a-inner ul.faq-pts li{line-height:1.68;margin:0}
+.a-inner ul.faq-pts + ul.faq-pts{padding-top:13px;border-top:1px dashed var(--line,#e2e8f0)}
+.a-inner > p:last-child,.a-inner > ul.faq-pts:last-child{padding-bottom:20px}
 
 /* ---------- contact ---------- */
 .contact{display:grid;gap:clamp(28px,3.4vw,56px)}
@@ -960,7 +964,7 @@ body.is-locked{overflow:hidden}
       <div>
         <p class="eyebrow">Solution 02 · 오토클레이브 정제수 자동생성장치</p>
         <h1>들고 나르고 시키던 정제수,<br>이제 병원에서 바로 만들어 냅니다</h1>
-        <p class="lead">오토클레이브에 넣을 정제수를 병원 안에서 직접 생산해 전용 통에 채워두고, 필요할 때 레버로 보충합니다. <strong>무거운 말통을 사서 옮기지 않아도 되고, 명절 연휴, 코로나·천재지변, 택배 차질에도 </strong><strong style="color:var(--pink-d)">공급이 멈추지 않습니다.</strong></p>
+        <p class="lead">오토클레이브에 넣을 정제수를 병원 안에서 직접 생산해 전용 통에 채워두고, 필요할 때 레버로 보충합니다.<br><strong>무거운 말통을 사서 옮기지 않아도 되고, 명절 연휴, 코로나·천재지변, 택배 차질에도 </strong><strong style="color:var(--pink-d)">공급이 멈추지 않습니다.</strong></p>
         <div class="page-cta">
           <a class="btn btn--primary" href="/consult/">도입 상담하기<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="btn btn--ghost" href="tel:01045050144"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>010-4505-0144</a>

@@ -724,8 +724,12 @@ main section[id],.region[id],.ad-block[id],.dinst[id]{scroll-margin-top:calc(var
 .faq-item.is-open .faq-q .ic{transform:rotate(45deg);color:var(--pink)}
 .a-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}
 .faq-item.is-open .a-wrap{grid-template-rows:1fr}
-.a-inner{overflow:hidden}
-.a-inner p{padding:0 30px 20px 30px;font-size:.88rem;color:var(--ink-3);line-height:1.82}
+.a-inner{overflow:hidden;word-break:keep-all;overflow-wrap:break-word}
+.a-inner p{padding:0 30px 14px 30px;font-size:.88rem;color:var(--ink-3);line-height:1.82;word-break:keep-all;overflow-wrap:break-word}
+.a-inner ul.faq-pts{margin:0;padding:0 30px 14px 46px;list-style:disc;display:flex;flex-direction:column;gap:8px;font-size:.88rem;color:var(--ink-3);word-break:keep-all;overflow-wrap:break-word}
+.a-inner ul.faq-pts li{line-height:1.68;margin:0}
+.a-inner ul.faq-pts + ul.faq-pts{padding-top:13px;border-top:1px dashed var(--line,#e2e8f0)}
+.a-inner > p:last-child,.a-inner > ul.faq-pts:last-child{padding-bottom:20px}
 
 /* ---------- contact ---------- */
 .contact{display:grid;gap:clamp(28px,3.4vw,56px)}
@@ -1165,7 +1169,7 @@ body.is-locked{overflow:hidden}
 
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false"><span class="q">Q</span>설치까지 얼마나 걸리나요?<span class="ic"><svg class="i"><use href="#i-plus"/></svg></span></button>
-        <div class="a-wrap"><div class="a-inner"><p>현장 배관 상태와 장비 대수에 따라 다릅니다.<br>상담 시 현장 상황을 확인한 뒤 설치 시간을 안내드리고, 진료 일정에 맞춰 방문합니다.</p></div></div>
+        <div class="a-wrap"><div class="a-inner"><p>현장 배관 상태와 장비 대수에 따라 다릅니다.</p><p>상담 시 현장 상황을 확인한 뒤 설치 시간을 안내드리고, 진료 일정에 맞춰 방문합니다.</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false"><span class="q">Q</span>설치 비용은 어떻게 되나요?<span class="ic"><svg class="i"><use href="#i-plus"/></svg></span></button>
@@ -1173,19 +1177,19 @@ body.is-locked{overflow:hidden}
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false"><span class="q">Q</span>기존에 쓰던 유니트체어에도 연결할 수 있나요?<span class="ic"><svg class="i"><use href="#i-plus"/></svg></span></button>
-        <div class="a-wrap"><div class="a-inner"><p>기존 유니트체어와 기계실에서 오는 배관을 연결하는 구조입니다.<br>그래서 설치 전에 기계실에서부터 유니트체어까지 이어지는 배관 상태를 먼저 확인하고, 병원 환경에 맞춰 필요한 작업을 안내드립니다.</p></div></div>
+        <div class="a-wrap"><div class="a-inner"><p>기존 유니트체어와 기계실에서 오는 배관을 연결하는 구조입니다.</p><p>그래서 설치 전에 기계실에서부터 유니트체어까지 이어지는 배관 상태를 먼저 확인하고, 병원 환경에 맞춰 필요한 작업을 안내드립니다.</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false"><span class="q">Q</span>배송받는 증류수를 쓰는 것과 무엇이 다른가요?<span class="ic"><svg class="i"><use href="#i-plus"/></svg></span></button>
-        <div class="a-wrap"><div class="a-inner"><p>배송받는 증류수는 매달 무거운 통을 주문해 쓸 때마다 직접 부어 넣고, 빈 통은 분리수거해야 합니다.<br>둘 데가 없어 소독실이나 스텝실, 기계실에 쌓아 두게 되면 그만큼 진료 공간도 좁아집니다.<br>병원에서 가장 바쁜 소독실에는 이 일이 매일 부담으로 남습니다.<br>코리아덴탈 오토클레이브 정제수 자동생성장치는 병원에서 정제수가 알아서 만들어지고 자동으로 충전되므로, 필요할 때 레버만 올리면 바로 보충됩니다.<br>통을 쌓아 둘 공간도, 재고를 챙길 일도 없어 소독실·스텝실·기계실을 본래 업무에 더 넓게 쓸 수 있습니다.</p></div></div>
+        <div class="a-wrap"><div class="a-inner"><ul class="faq-pts"><li>배송받는 증류수는 매달 무거운 통을 주문해 쓸 때마다 직접 부어 넣고, 빈 통은 분리수거해야 합니다.</li><li>둘 데가 없어 소독실이나 스텝실, 기계실에 쌓아 두게 되면 그만큼 진료 공간도 좁아집니다.</li><li>병원에서 가장 바쁜 소독실에는 이 일이 매일 부담으로 남습니다.</li></ul><ul class="faq-pts"><li>코리아덴탈 오토클레이브 정제수 자동생성장치는 병원에서 정제수가 알아서 만들어지고 자동으로 충전되므로, 필요할 때 레버만 올리면 바로 보충됩니다.</li><li>통을 쌓아 둘 공간도, 재고를 챙길 일도 없어 소독실·스텝실·기계실을 본래 업무에 더 넓게 쓸 수 있습니다.</li></ul></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false"><span class="q">Q</span>장비 1대면 유니트체어 몇 대까지 연결할 수 있나요?<span class="ic"><svg class="i"><use href="#i-plus"/></svg></span></button>
-        <div class="a-wrap"><div class="a-inner"><p>장비 1대당 유니트체어 최대 6대까지 지원합니다.<br>7대 이상은 유니트체어정수시스템을 추가 설치해야 하며, 상담 시 병원 유니트체어 수에 맞춰 필요한 구성을 안내드립니다.</p></div></div>
+        <div class="a-wrap"><div class="a-inner"><p>장비 1대당 유니트체어 최대 6대까지 지원합니다.</p><p>7대 이상은 유니트체어정수시스템을 추가 설치해야 하며, 상담 시 병원 유니트체어 수에 맞춰 필요한 구성을 안내드립니다.</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false"><span class="q">Q</span>관리 주기는 어떻게 되나요?<span class="ic"><svg class="i"><use href="#i-plus"/></svg></span></button>
-        <div class="a-wrap"><div class="a-inner"><p>4개월 주기로 방문해 필터 교체와 상태 점검을 진행합니다.<br>방문 사이에 문제가 생기면 전화 주시면 바로 확인합니다.</p></div></div>
+        <div class="a-wrap"><div class="a-inner"><p>4개월 주기로 방문해 필터 교체와 상태 점검을 진행합니다.</p><p>방문 사이에 문제가 생기면 전화 주시면 바로 확인합니다.</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false"><span class="q">Q</span>약정 기간이 있나요?<span class="ic"><svg class="i"><use href="#i-plus"/></svg></span></button>
@@ -1193,11 +1197,11 @@ body.is-locked{overflow:hidden}
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false"><span class="q">Q</span>지방·원거리도 설치할 수 있나요?<span class="ic"><svg class="i"><use href="#i-plus"/></svg></span></button>
-        <div class="a-wrap"><div class="a-inner"><p>네. 영남 권역은 물론 대전·충청, 광주·전라, 수원·청주 등 원거리까지 방문 일정을 조율해 설치·관리합니다.<br>대구는 거점에서 가장 빠른 일정으로 방문하며, 설치 가능 여부와 일정, 비용은 상담 시 안내드립니다.</p></div></div>
+        <div class="a-wrap"><div class="a-inner"><p>네. 영남 권역은 물론 대전·충청, 광주·전라, 수원·청주·제주 등 원거리까지 방문 일정을 조율해 설치·관리합니다.</p><p>대구는 거점에서 가장 빠른 일정으로 방문하며, 설치 가능 여부와 일정, 비용은 상담 시 안내드립니다.</p></div></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" aria-expanded="false"><span class="q">Q</span>카카오톡으로도 상담할 수 있나요?<span class="ic"><svg class="i"><use href="#i-plus"/></svg></span></button>
-        <div class="a-wrap"><div class="a-inner"><p>네. 카카오톡 채널 @코리아덴탈정수산업의 1:1 상담으로도 문의하실 수 있습니다.<br>급하신 경우 010-4505-0144로 전화 주시면 가장 빠릅니다.</p></div></div>
+        <div class="a-wrap"><div class="a-inner"><p>네. 카카오톡 채널 @코리아덴탈정수산업의 1:1 상담으로도 문의하실 수 있습니다.</p><p>급하신 경우 010-4505-0144로 전화 주시면 가장 빠릅니다.</p></div></div>
       </div>
     </div>
   </div>

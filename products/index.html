@@ -724,8 +724,12 @@ main section[id],.region[id],.ad-block[id],.dinst[id]{scroll-margin-top:calc(var
 .faq-item.is-open .faq-q .ic{transform:rotate(45deg);color:var(--pink)}
 .a-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}
 .faq-item.is-open .a-wrap{grid-template-rows:1fr}
-.a-inner{overflow:hidden}
-.a-inner p{padding:0 30px 20px 30px;font-size:.88rem;color:var(--ink-3);line-height:1.82}
+.a-inner{overflow:hidden;word-break:keep-all;overflow-wrap:break-word}
+.a-inner p{padding:0 30px 14px 30px;font-size:.88rem;color:var(--ink-3);line-height:1.82;word-break:keep-all;overflow-wrap:break-word}
+.a-inner ul.faq-pts{margin:0;padding:0 30px 14px 46px;list-style:disc;display:flex;flex-direction:column;gap:8px;font-size:.88rem;color:var(--ink-3);word-break:keep-all;overflow-wrap:break-word}
+.a-inner ul.faq-pts li{line-height:1.68;margin:0}
+.a-inner ul.faq-pts + ul.faq-pts{padding-top:13px;border-top:1px dashed var(--line,#e2e8f0)}
+.a-inner > p:last-child,.a-inner > ul.faq-pts:last-child{padding-bottom:20px}
 
 /* ---------- contact ---------- */
 .contact{display:grid;gap:clamp(28px,3.4vw,56px)}
@@ -959,7 +963,7 @@ body.is-locked{overflow:hidden}
       <div>
         <p class="eyebrow">Solution 01 · 유니트체어정수시스템</p>
         <h1>0.5~2mm 미세 수관까지,<br>진료수를 관리합니다</h1>
-        <p class="lead">유니트체어 내부 수관은 구조상 내경이 가늘어 진료 사이에 물이 오래 머물기 때문에, 체어로 유입되는 물의 초기 수질 관리가 무엇보다 중요합니다. 코리아덴탈 유니트체어정수시스템은 공급 단계에서부터 수질을 정밀하게 관리해 진료수의 위생 기준을 안정적으로 유지합니다.</p>
+        <p class="lead">유니트체어 내부 수관은 구조상 내경이 가늘어 진료 사이에 물이 오래 머물기 때문에, 체어로 유입되는 물의 초기 수질 관리가 무엇보다 중요합니다.<br>코리아덴탈 유니트체어정수시스템은 공급 단계에서부터 수질을 정밀하게 관리해 진료수의 위생 기준을 안정적으로 유지합니다.</p>
         <div class="page-cta">
           <a class="btn btn--primary" href="/consult/">도입 상담하기<svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="btn btn--ghost" href="tel:01045050144"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>010-4505-0144</a>
@@ -977,7 +981,7 @@ body.is-locked{overflow:hidden}
     <div class="sec-head">
       <p class="eyebrow">제품 소개</p>
       <h2>수돗물 속 녹과 미세 이물질을<br>체어로 들이지 않습니다</h2>
-      <p class="lead">수돗물 속 녹과 미세 이물질은 체어 내부 부품과 핸드피스의 오염·부식 부담으로 이어질 수 있습니다. 유니트체어정수시스템이 수돗물의 녹·부유물을 먼저 걸러내기 때문에, 유니트체어의 부담을 덜어 주고 고가 장비의 컨디션을 오래 유지시켜 줍니다.</p>
+      <p class="lead">수돗물 속 녹과 미세 이물질은 체어 내부 부품과 핸드피스의 오염·부식 부담으로 이어질 수 있습니다.<br>유니트체어정수시스템이 수돗물의 녹·부유물을 먼저 걸러내기 때문에, 유니트체어의 부담을 덜어 주고 고가 장비의 컨디션을 오래 유지시켜 줍니다.</p>
     </div>
 
     <div class="jump-row">
@@ -1148,7 +1152,7 @@ body.is-locked{overflow:hidden}
         <div>
           <p class="ad-kicker">적정 수압 유지 · 병원 환경에 맞춰 알맞게 조정</p>
           <h3>수압이 너무 세도,<br>약해도 안 됩니다</h3>
-          <p class="press-lead">유니트체어에 들어가는 물은 적정 수압이 중요합니다. 수압이 약하면 유니트체어에서 물이 약하게 나오고, 너무 세면 유니트체어 내부 부품과 핸드피스에 부담이 갑니다. 코리아덴탈 유니트체어정수시스템은 어느 쪽이든 적정 수압으로 맞춰 설치합니다.</p>
+          <p class="press-lead">유니트체어에 들어가는 물은 적정 수압이 중요합니다.<br>수압이 약하면 유니트체어에서 물이 약하게 나오고, 너무 세면 유니트체어 내부 부품과 핸드피스에 부담이 갑니다.<br>코리아덴탈 유니트체어정수시스템은 어느 쪽이든 적정 수압으로 맞춰 설치합니다.</p>
         </div>
         <div class="pgauge" role="img" aria-label="수압이 약한 구간과 센 구간을 가운데 적정 수압으로 맞추는 수압 조절 도해">
           <span class="pg-cap">유니트체어 진료수 공급 수압</span>
