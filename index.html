@@ -6,12 +6,28 @@
 <meta name="naver-site-verification" content="987d6a5f695a546a3b6f7d278ef64b0cdeeb90c2" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PMCBZ70HSX"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-PMCBZ70HSX');
+  (function(){
+    var id = 'G-PMCBZ70HSX';
+    var key = 'kd_exclude_ga';
+    try {
+      var params = new URLSearchParams(location.search);
+      if (params.get('exclude') === '1') localStorage.setItem(key, '1');
+      if (params.get('exclude') === '0') localStorage.removeItem(key);
+      if (localStorage.getItem(key) === '1') {
+        window['ga-disable-' + id] = true;
+        return;
+      }
+    } catch (e) {}
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', id);
+  })();
 </script>
 <title>코리아덴탈정수산업 | 체어정수시스템, 오토클레이브용 정제수 자동공급 시스템</title>
 <meta name="description" content="치과진료수 관리의 기준, 유니트체어 치과 정수시스템 · 오토클레이브 정제수 자동 생성장치 전문 업체 코리아덴탈정수산업입니다.">
